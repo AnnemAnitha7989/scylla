@@ -1,0 +1,17 @@
+---
+- name: Run preflight checks
+  ansible.builtin.import_tasks: pre.yml
+
+- name: Install ScyllaDB on Debian-based systems
+  ansible.builtin.import_tasks: debian.yml
+  when: scylla_os_type == "debian"
+
+- name: Install ScyllaDB on RedHat-based systems
+  ansible.builtin.import_tasks: redhat.yml
+  when: scylla_os_type == "redhat"
+
+- name: Configure ScyllaDB
+  ansible.builtin.import_tasks: configure.yml
+
+- name: Manage ScyllaDB service
+  ansible.builtin.import_tasks: service.yml

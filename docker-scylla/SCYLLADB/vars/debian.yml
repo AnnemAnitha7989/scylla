@@ -1,0 +1,5 @@
+---
+scylla_os_type: debian
+scylla_version: "6.2"
+scylla_repo_url: "http://downloads.scylladb.com/deb/debian/scylla-{{ scylla_version }}.list"
+scylla_java_package: openjdk-17-jre-headless

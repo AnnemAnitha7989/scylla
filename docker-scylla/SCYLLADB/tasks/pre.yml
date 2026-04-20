@@ -1,0 +1,13 @@
+---
+- name: Validate supported OS
+  ansible.builtin.fail:
+    msg: "Unsupported OS {{ ansible_distribution }}"
+  when: ansible_os_family not in ["Debian", "RedHat"]
+
+- name: Set Scylla OS type
+  ansible.builtin.set_fact:
+    scylla_os_type: "{{ 'redhat' if ansible_os_family == 'RedHat' else 'debian' }}"
+
+- name: Load OS-specific variables
+  ansible.builtin.include_vars:
+    file: "{{ scylla_os_type }}.yml"

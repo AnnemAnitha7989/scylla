@@ -1,0 +1,23 @@
+---
+- name: Enable and start ScyllaDB
+  ansible.builtin.service:
+    name: scylla-server
+    state: started
+    enabled: true
+  become: true
+
+- name: Mark ScyllaDB as running
+  ansible.builtin.set_fact:
+    scylla_service_running: true
+
+
+- name: Flush handlers to ensure ScyllaDB restarts with new config
+  ansible.builtin.meta: flush_handlers
+
+
+- name: Wait for CQL port
+  ansible.builtin.wait_for:
+    host: "{{ scylla_rpc_address }}"
+    port: "{{ scylla_cql_port }}"
+    delay: 30
+    timeout: 600

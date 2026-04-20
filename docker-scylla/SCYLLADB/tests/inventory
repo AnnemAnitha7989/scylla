@@ -1,0 +1,4 @@
+[scylladb_cluster]
+#localhost ansible_connection=local
+scylla-server-1 ansible_connection=docker
+scylla-server-2 ansible_connection=docker

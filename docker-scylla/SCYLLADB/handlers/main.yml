@@ -1,0 +1,7 @@
+---
+- name: Restart scylla
+  ansible.builtin.service:
+    name: scylla-server
+    state: restarted
+  become: true
+  when: scylla_service_running | default(false)

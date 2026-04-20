@@ -1,0 +1,5 @@
+---
+scylla_os_type: redhat
+scylla_version: "2025.4"
+scylla_repo_url: "https://downloads.scylladb.com/rpm/centos/scylla-{{ scylla_version }}.repo"
+scylla_java_package: java-17-openjdk-headless

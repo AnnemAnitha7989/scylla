@@ -1,0 +1,45 @@
+---
+- name: Ensure man directory exists (Fix for Docker minimal images)
+  ansible.builtin.file:
+    path: /usr/share/man/man1
+    state: directory
+    mode: '0755'
+
+- name: Install required packages (Debian)
+  ansible.builtin.apt:
+    name:
+      - curl
+      - gnupg
+      - ca-certificates
+      - "{{ scylla_java_package }}"
+    state: present
+    update_cache: yes
+
+- name: Create keyrings directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+
+- name: Import ScyllaDB GPG key
+  ansible.builtin.command: >
+    gpg --homedir /tmp --no-default-keyring
+    --keyring /etc/apt/keyrings/scylladb.gpg
+    --keyserver hkp://keyserver.ubuntu.com:80
+    --recv-keys {{ scylla_gpg_key }}
+  become: yes
+  args:
+    creates: /etc/apt/keyrings/scylladb.gpg
+
+- name: Add ScyllaDB repository
+  ansible.builtin.get_url:
+    url: "{{ scylla_repo_url }}"
+    dest: /etc/apt/sources.list.d/scylla.list
+    mode: '0644'
+    force: true
+
+- name: Install ScyllaDB
+  ansible.builtin.apt:
+    name: scylla
+    state: present
+    update_cache: yes

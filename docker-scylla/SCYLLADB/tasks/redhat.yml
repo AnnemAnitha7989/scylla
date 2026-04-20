@@ -1,0 +1,20 @@
+---
+- name: Install required packages (RedHat)
+  ansible.builtin.yum:
+    name:
+      - curl
+      - ca-certificates
+      - "{{ scylla_java_package }}"
+    state: present
+
+- name: Add ScyllaDB repository
+  ansible.builtin.get_url:
+    url: "{{ scylla_repo_url }}"
+    dest: /etc/yum.repos.d/scylla.repo
+    mode: '0644'
+
+- name: Install ScyllaDB
+  ansible.builtin.yum:
+    name: scylla
+    state: present
+    update_cache: true
